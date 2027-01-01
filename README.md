@@ -1,3 +1,5 @@
+<p align="center"><img src="Assets/Dayframe-Dark.png" width="140" alt="Dayframe app icon"></p>
+
 # Dayframe
 
 **Your memories, on your Mac.**
@@ -7,6 +9,18 @@ A native macOS photo widget for selected Google Photos and local photographs, bu
 ![Platform](https://img.shields.io/badge/platform-macOS%2014%2B-black)
 ![Version](https://img.shields.io/badge/version-1.3-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
+
+## See Dayframe in action
+
+### Native widgets
+
+![Dayframe in the macOS widget gallery with small, medium and large sizes](docs/images/widget-gallery.webp)
+
+### Light and dark appearance
+
+| Light | Dark |
+| --- | --- |
+| ![Dayframe app in light mode](docs/images/app-light.webp) | ![Dayframe app in dark mode](docs/images/app-dark.webp) |
 
 ## Problem
 
