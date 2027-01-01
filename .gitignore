@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+
+# Swift/Xcode build products and cache
+build/
+.build/
+.cache/
+DerivedData/
+*.app/
+*.appex/
+*.dSYM
+*.zip
+xcuserdata/
+*.xcuserstate
+
+# Local credentials and signing materials
+.env
+.env.*
+client_secret*.json
+credentials.json
+oauth-client.json
+*.p12
+*.mobileprovision
+*.provisionprofile
+*.pem
+*.key
+
+# Local photo library
+album.json
