@@ -1,183 +1,78 @@
-<p align="center"><img src="Assets/Dayframe-Dark.png" width="140" alt="Dayframe app icon"></p>
+<p align="center">
+  <img src="Assets/Dayframe-Dark.png" width="140" alt="Dayframe icon">
+</p>
 
-# Dayframe
+<h1 align="center">Dayframe</h1>
+<p align="center"><strong>Your memories, right on your Mac.</strong><br>
+A native macOS photo widget for your Google Photos and local pictures.</p>
 
-**Your memories, on your Mac.**
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-14%2B-black" alt="macOS 14 or later">
+  <img src="https://img.shields.io/badge/Swift-SwiftUI-orange" alt="Swift and SwiftUI">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license">
+</p>
 
-A native macOS photo widget for selected Google Photos and local photographs, built with Swift, SwiftUI and WidgetKit. Supports macOS 14 or newer.
+![Dayframe widgets in the macOS widget gallery](docs/images/widget-gallery.webp)
 
-![Platform](https://img.shields.io/badge/platform-macOS%2014%2B-black)
-![Version](https://img.shields.io/badge/version-1.3-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
+Dayframe brings selected photos to your desktop in small, medium, and large native widgets. Prefer a movable frame? There's one of those, too.
 
-## See Dayframe in action
+## Made for your memories
 
-### Native widgets
-
-![Dayframe in the macOS widget gallery with small, medium and large sizes](docs/images/widget-gallery.webp)
-
-### Light and dark appearance
+- **Pick your photos** from Google Photos or your Mac.
+- **Make it yours** with shuffle, in-order, or On This Day rotation.
+- **Fit your desktop** with three widget sizes or an optional movable frame.
+- **Keep a local collection** of resized previews, with duplicate detection and photo dates.
+- **Feel at home on macOS** with a native interface and light and dark appearances.
 
 | Light | Dark |
 | --- | --- |
-| ![Dayframe app in light mode](docs/images/app-light.webp) | ![Dayframe app in dark mode](docs/images/app-dark.webp) |
+| ![Dayframe in light mode](docs/images/app-light.webp) | ![Dayframe in dark mode](docs/images/app-dark.webp) |
 
-## Problem
+## Get started
 
-People who keep their personal photographs in Google Photos do not have a direct native macOS widget integration for displaying those memories. Viewing them often requires opening a browser or maintaining a separate local collection.
-
-## Solution
-
-Dayframe imports explicitly selected photographs into a local collection and displays them in native macOS widgets, without requiring a dedicated backend server or a browser to remain open.
-
-## Features
-
-- Native small, medium and large WidgetKit widgets and an optional movable desktop frame.
-- Google Photos Picker integration with OAuth 2.0 and PKCE, plus local image import.
-- Shuffle, sequential and On This Day anniversary rotation.
-- Resized JPEG previews, duplicate detection, EXIF capture dates and persistent local metadata.
-- Native SwiftUI controls, About panel and light/dark application artwork.
-
-## Architecture
-
-```mermaid
-flowchart TD
-    A[Google Photos] --> B[OAuth and Picker API]
-    B --> D[Image processing]
-    C[Local images] --> D
-    D --> E[Local photo storage]
-    E --> F[Rotation engine]
-    F --> G[WidgetKit timeline]
-    F --> H[Desktop frame]
-```
-
-| Component | Responsibility |
-| --- | --- |
-| `Sources/App.swift` | SwiftUI interface, AppKit desktop frame and application lifecycle |
-| `Sources/Google.swift` | OAuth, Picker sessions, pagination and image downloads |
-| `Sources/Library.swift` | Image processing, photo metadata, storage and rotation |
-| `Sources/Widget.swift` | WidgetKit timeline provider and widget rendering |
-| `Tests/Check.swift` | Automated assertion-based checks with synthetic images and mock networking |
-
-## Tech stack
-
-Swift, SwiftUI, AppKit, WidgetKit, Foundation, ImageIO, CryptoKit, Network, Google Photos Picker API, OAuth 2.0 with PKCE, Icon Composer and Bash. Local storage uses a JSON manifest and JPEG previews, not a database server.
-
-## Setup and usage
-
-Clone the repository:
+You'll need macOS 14 or later, Apple's Command Line Tools, Swift 5.10 or newer, and a macOS 14+ SDK.
 
 ```sh
 git clone https://github.com/safarhashim007/google-photos-widget-macos.git
 cd google-photos-widget-macos
-```
-
-Run the build commands below, or use a locally built archive.
-
-### Start here
-
-1. Extract Dayframe-Mac.zip. Move Dayframe.app to Applications and open it once. The personal build is locally signed and has no Apple notarization. If macOS blocks the downloaded app, use the source build below.
-2. Click **From Mac** to try a few local images, or **Google Photos** to connect your own Google Cloud desktop client.
-3. Right-click the desktop, choose **Edit Widgets**, search for **Dayframe**, and pick a size. macOS decides when WidgetKit refreshes the display. A locally signed extension may be unavailable in the gallery.
-4. **Show frame** gives you a separate desktop panel without requiring gallery registration. Leave Dayframe running. Drag to move, double-click to open the preview, or right-click for more options. Frame size controls the panel and the preview. Choose the WidgetKit size in the widget gallery.
-
-## Google Photos
-
-For a quick start without developer credentials, download selected images at [Google Photos](https://photos.google.com/), unzip any archive in Finder, then select the photos with **From Mac**.
-
-For direct import, set up your own Google Cloud project once.
-
-1. Enable the [Google Photos Picker API](https://console.cloud.google.com/apis/library/photospicker.googleapis.com).
-2. Set up the [OAuth consent screen](https://console.cloud.google.com/auth/overview) for your personal app. For an external app in testing, add your Google account under Audience → Test users. Under Data Access, use only the scope `https://www.googleapis.com/auth/photospicker.mediaitems.readonly`.
-3. Open [Clients](https://console.cloud.google.com/auth/clients), create an OAuth client of type **Desktop app**, and download the JSON. Keep this file private and outside the source folder.
-4. In Dayframe, choose **Google Photos → Continue with Google**. Select the JSON, sign in through your browser and choose up to 250 items. Click **Done** and wait for the import count. Dayframe skips videos and duplicate previews. If an import stops early, previews already processed are retained.
-5. Repeat the selection to add new photos. Dayframe asks for the JSON again after a restart. It cannot read your entire Google library or follow live changes to albums.
-
-## Controls and privacy
-
-- Shuffle plays one shuffled cycle before repeating. In order follows the import list. On This Day uses the same month and day in earlier years, with shuffle on days without a match. A photo without a capture date has no date label. Selecting an image outside today's memories switches to In order.
-- Select a thumbnail to display it now. Right-click one to remove it. **Clear** removes the collection. Removal does not change your originals. Cached widget snapshots may remain visible until macOS refreshes.
-- Resized JPEGs up to 1600 pixels and an album manifest with dates and display choices stay on your Mac. The personal build uses `~/Library/Application Support/dev.safar.dayframe/`. The widget is sandboxed and has read-only access to this folder. The personal host is a standard unsandboxed Mac app. No backend, analytics, account password storage or refresh tokens. Google sign-in uses PKCE and a temporary loopback listener on 127.0.0.1. Only Google receives sign-in and Picker requests. Anyone who sees your screen can see the photos.
-- To remove access, visit [Google account connections](https://myaccount.google.com/connections). Clear the local collection separately. Dayframe is designed to follow the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including Limited Use requirements.
-
-## Build and test
-
-Install Apple's Command Line Tools with Swift 5.10 or newer and a macOS 14+ SDK. In Terminal, change to this source folder and run the following commands.
-
-```sh
 bash test.command
 bash build.command
 ```
 
-Extract the resulting `build/Dayframe-Mac.zip` into Applications. Building on an Intel Mac targets Intel. The script compiles the native app, WidgetKit extension and icon without dependencies. Tests use synthetic images and a mock URL protocol. They don't log into Google or require personal photos.
+Unzip `build/Dayframe-Mac.zip`, move Dayframe to Applications, and open it. Import photos using **From Mac**, then right-click your desktop → **Edit Widgets** → search for **Dayframe**.
 
-For a developer-signed local build, use your real certificate name and team ID as environment variables.
+For direct Google Photos imports:
 
-```sh
-TEAM_ID="YOURTEAMID" SIGN_IDENTITY="Apple Development: Your Name (ID)" bash build.command
-```
+1. Enable the [Google Photos Picker API](https://console.cloud.google.com/apis/library/photospicker.googleapis.com) in a Google Cloud project.
+2. Configure the OAuth consent screen and add your account as a test user if the app is in external testing.
+3. Create a **Desktop app** OAuth client and download its JSON file. Keep it private and outside the repository.
+4. In Dayframe, choose **Google Photos**, select the JSON file, sign in, and pick your photos.
 
-This mode sandboxes both targets and uses a team-prefixed macOS App Group. It starts with a separate collection. Public distribution requires your own signing, notarization, privacy disclosures and Google verification as applicable.
+Dayframe imports selected items, not your entire library, and does not automatically sync album changes. macOS controls widget refresh timing. Locally signed builds are not notarized, and widget registration may vary.
 
-## Widget registration troubleshooting
+<details>
+<summary>Adaptive icon and widget troubleshooting</summary>
 
-Rebuilt the widget extension using the Foundation extension entry point and kept the Swift widget declaration linked. The local photo storage path and app/widget bundle identifiers are unchanged. Quit the old Dayframe, replace it in Applications, open it once, then check Edit Widgets. If needed, register the new extension with:
-
-```sh
-pluginkit -a /Applications/Dayframe.app/Contents/PlugIns/DayframeWidget.appex
-pluginkit -e use -i dev.safar.dayframe.widget
-pluginkit -m -v -i dev.safar.dayframe.widget
-killall chronod
-killall NotificationCenter
-```
-
-Confirm that the registered extension is the version included in your installed build. The widget binary signature and entry point have been verified; locally signed extensions may still depend on macOS registration behavior.
-
-## Version 1.3 appearance and interface
-
-- System-native unified title bar, toolbar, photo library and grouped settings.
-- About Dayframe is available in the app menu and the settings pane. Credits: Muhammed Safar H.
-- Light and dark icon artwork automatically follows effective system appearance inside the app and on the running Dock icon.
-- The default build includes a light static ICNS fallback and uses the running-app appearance switching. The optional Xcode build compiles a system-managed adaptive icon catalog.
-- To compile the included Icon Composer package with Xcode 26 or newer, run:
+To build the system-managed adaptive icon with Xcode 26 or newer, point `DEVELOPER_DIR` to your Xcode installation:
 
 ```sh
-DEVELOPER_DIR="$HOME/Downloads/Xcode.app/Contents/Developer" COMPILE_ADAPTIVE_ICON=1 bash build.command
+DEVELOPER_DIR="/Applications/Xcode.app/Contents/Developer" COMPILE_ADAPTIVE_ICON=1 bash build.command
 ```
 
-Adjust the Xcode location if necessary. The optional catalog has been compiled and inspected on the developer’s Mac. Actual icon styling follows the separate macOS **Icon & widget style** setting under System Settings → Appearance. The default build requires only the Command Line Tools.
+Icon appearance also depends on **System Settings → Appearance → Icon & widget style**. If the widget doesn't appear, open Dayframe once, then check the widget gallery again. Locally signed extensions may require registration.
 
-## Results
+</details>
 
-**Status:** Working personal application, version 1.3. The automated test runner passed all three check groups on the developer’s Mac:
+## How it works
 
-| Test group | Result |
-| --- | --- |
-| Rotation, wraparound, anniversaries, scheduling, shuffle and persistence | Passed |
-| Preview resizing, EXIF dates, duplicate detection and invalid files | Passed |
-| OAuth callback validation, polling timing, host validation, mock pagination and video exclusion | Passed |
+Dayframe uses **Swift, SwiftUI, AppKit and WidgetKit**. Google Photos imports use the **Picker API and OAuth with PKCE**. The app stores resized JPEG previews and a JSON manifest locally; no dedicated backend is required. The optional desktop frame runs while the app is open.
 
-These checks do not establish live Google account authentication, production-scale performance or external user adoption. No formal performance benchmarks or external user feedback are reported.
+## Tested
 
-## Limitations
+The included checks cover photo rotation, persistence, image processing, OAuth callback validation and mocked Google API responses. All three test groups passed on the developer's Mac. Live Google authentication and performance benchmarks are not covered by those tests.
 
-- Google Photos access is restricted to explicitly selected items rather than automatic whole-library or live album synchronization.
-- Native widget refresh is controlled by macOS.
-- Google import requires a personal desktop OAuth client configuration.
-- The default personal build is locally signed and not notarized.
-- Automated Google network checks use mock responses, not a live account.
+## Built by
 
-## Proposed roadmap
+[**Muhammed Safar H**](https://github.com/safarhashim007) · Personal project · [MIT License](LICENSE)
 
-- [ ] Individual photo collections per widget
-- [ ] Additional widget layouts
-- [ ] Improved onboarding
-- [ ] Automated macOS build and test workflows
-- [ ] Broader integration and compatibility tests
-- [ ] Signed and notarized public releases
-
-## Developer and license
-
-Developed by [Muhammed Safar H](https://github.com/safarhashim007) as a personal software engineering project.
-
-Licensed under the [MIT License](LICENSE). Dayframe is independent and is not affiliated with Apple or Google.
+Dayframe is independent and is not affiliated with Apple or Google.
